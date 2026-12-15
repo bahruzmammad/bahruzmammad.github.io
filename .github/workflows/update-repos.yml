@@ -30,7 +30,7 @@ jobs:
             --paginate --slurp \
             | jq '[.[][]
                 | select(.private == false)
-                | {name, description, language, stargazers_count, forks_count, homepage, has_pages, html_url, visibility, private}]' \
+                | {name, description, language, stargazers_count, forks_count, homepage, has_pages, preview: "assets/img/previews/\(.name).png", html_url, visibility, private}]' \
             > repos.tmp.json
 
           # API xətası və ya boş cavab olarsa mövcud faylı pozma

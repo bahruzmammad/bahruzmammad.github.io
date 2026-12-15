@@ -30,7 +30,6 @@
       property="og:image:alt"
       content="Bahruz Mammadov — Junior Full Stack Developer"
     />
-    <link rel="icon" type="image/png" href="./assets/img/myimage.png" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@bahruzmammad" />
@@ -155,7 +154,6 @@
                 </svg>
               </span>
             </button>
-          </div>
           </div>
         </div>
       </nav>
@@ -693,6 +691,14 @@
             </h2>
           </div>
           <div class="live-preview-actions">
+            <button
+              type="button"
+              class="live-preview-embed"
+              id="live-preview-embed"
+              aria-pressed="false"
+            >
+              Load embedded preview
+            </button>
             <a
               class="live-preview-external"
               id="live-preview-external"
@@ -714,10 +720,27 @@
           </div>
         </header>
         <p class="live-preview-notice" id="live-preview-notice" role="note">
-          Some sites block embedded previews. If the preview stays blank or
-          loads slowly, use <strong>Open in new tab</strong>.
+          Showing the project preview first. You can load the live embedded
+          page when needed, or use <strong>Open in new tab</strong> if a site
+          blocks embedding.
         </p>
-        <div class="live-preview-stage">
+        <div class="live-preview-stage" id="live-preview-stage">
+          <div class="live-preview-shot" id="live-preview-shot">
+            <img
+              class="live-preview-shot-img"
+              id="live-preview-preview"
+              alt=""
+              decoding="async"
+            />
+            <div class="live-preview-shot-fallback" aria-hidden="true">
+              <span class="live-preview-shot-fallback-title">
+                Preview unavailable
+              </span>
+              <span class="live-preview-shot-fallback-text">
+                Open the live demo in a new tab to view this project.
+              </span>
+            </div>
+          </div>
           <div
             class="live-preview-loading"
             id="live-preview-loading"

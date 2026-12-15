@@ -9,7 +9,8 @@
     "has_pages": true,
     "html_url": "https://github.com/bahruzmammad/TodoApp-Kotlin",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/TodoApp-Kotlin.png"
   },
   {
     "name": "Yoga-Page",
@@ -21,7 +22,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Yoga-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Yoga-Page.png"
   },
   {
     "name": "Weather-Page",
@@ -33,7 +35,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Weather-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Weather-Page.png"
   },
   {
     "name": "Unique-Car-Rental-Page",
@@ -45,7 +48,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Unique-Car-Rental-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Unique-Car-Rental-Page.png"
   },
   {
     "name": "Travel-Toor-Page",
@@ -57,7 +61,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Travel-Toor-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Travel-Toor-Page.png"
   },
   {
     "name": "Steed-Moto-Page",
@@ -69,7 +74,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Steed-Moto-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Steed-Moto-Page.png"
   },
   {
     "name": "Skywings-Travel-Page",
@@ -81,7 +87,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Skywings-Travel-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Skywings-Travel-Page.png"
   },
   {
     "name": "Rental-Page",
@@ -93,7 +100,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Rental-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Rental-Page.png"
   },
   {
     "name": "Royal-Hotels-Page",
@@ -105,7 +113,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Royal-Hotels-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Royal-Hotels-Page.png"
   },
   {
     "name": "Photography-Page",
@@ -117,7 +126,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Photography-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Photography-Page.png"
   },
   {
     "name": "Pet-Place-Page",
@@ -129,7 +139,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Pet-Place-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Pet-Place-Page.png"
   },
   {
     "name": "MyNotes-App",
@@ -141,7 +152,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/MyNotes-App",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/MyNotes-App.png"
   },
   {
     "name": "Pastry-World-Page",
@@ -153,7 +165,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Pastry-World-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Pastry-World-Page.png"
   },
   {
     "name": "Mole-Game-Page",
@@ -165,7 +178,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Mole-Game-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Mole-Game-Page.png"
   },
   {
     "name": "Mary-Hardy-Portfolio-Page",
@@ -177,7 +191,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Mary-Hardy-Portfolio-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Mary-Hardy-Portfolio-Page.png"
   },
   {
     "name": "Marvel-Page",
@@ -189,7 +204,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Marvel-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Marvel-Page.png"
   },
   {
     "name": "IceWorld-Page",
@@ -201,7 +217,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/IceWorld-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/IceWorld-Page.png"
   },
   {
     "name": "Hosale-Real-Estate-Page",
@@ -213,7 +230,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Hosale-Real-Estate-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Hosale-Real-Estate-Page.png"
   },
   {
     "name": "GScon-Gaming-Controller-Page",
@@ -225,7 +243,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/GScon-Gaming-Controller-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/GScon-Gaming-Controller-Page.png"
   },
   {
     "name": "Fitnesxia-Page",
@@ -237,7 +256,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Fitnesxia-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Fitnesxia-Page.png"
   },
   {
     "name": "FitClub-Page",
@@ -249,7 +269,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/FitClub-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/FitClub-Page.png"
   },
   {
     "name": "Falcon-Page",
@@ -261,7 +282,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Falcon-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Falcon-Page.png"
   },
   {
     "name": "Eightyeight-Page",
@@ -273,7 +295,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Eightyeight-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Eightyeight-Page.png"
   },
   {
     "name": "Car-Rental-Page",
@@ -285,7 +308,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Car-Rental-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Car-Rental-Page.png"
   },
   {
     "name": "Cafe-Page",
@@ -297,7 +321,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Cafe-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Cafe-Page.png"
   },
   {
     "name": "bahruzmammad.github.io",
@@ -309,7 +334,8 @@
     "has_pages": true,
     "html_url": "https://github.com/bahruzmammad/bahruzmammad.github.io",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/bahruzmammad.github.io.png"
   },
   {
     "name": "amazon-clone",
@@ -321,7 +347,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/amazon-clone",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/amazon-clone.png"
   },
   {
     "name": "alplogo",
@@ -333,7 +360,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/alplogo",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/alplogo.png"
   },
   {
     "name": "AgencyBD-Page",
@@ -345,7 +373,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/AgencyBD-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/AgencyBD-Page.png"
   },
   {
     "name": "Advanto-Page",
@@ -357,7 +386,8 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/Advanto-Page",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/Advanto-Page.png"
   },
   {
     "name": "extensions",
@@ -369,6 +399,7 @@
     "has_pages": false,
     "html_url": "https://github.com/bahruzmammad/extensions",
     "visibility": "public",
-    "private": false
+    "private": false,
+    "preview": "assets/img/previews/extensions.png"
   }
 ]

@@ -538,7 +538,7 @@ def render_head(
     blog_stylesheet: str,
 ) -> str:
     styles = f"{prefix}/assets/css/styles.css"
-    favicon = f"{prefix}/assets/img/favicon.png"
+    favicon = f"{prefix}/assets/img/myimage.jpg"
     og_image = f"{PORTFOLIO_ORIGIN}/assets/img/myimage.jpg"
     page_title = (
         html.escape(title)

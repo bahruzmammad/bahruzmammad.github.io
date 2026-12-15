@@ -7,12 +7,18 @@
     "allow-scripts allow-same-origin allow-popups allow-forms";
 
   let elements = null;
+  let initialized = false;
 
   const state = {
     isOpen: false,
-    loaded: false,
+    embedStarted: false,
+    embedVisible: false,
+    embedLoading: false,
+    embedLoaded: false,
     lastFocus: null,
     slowTimer: null,
+    liveUrl: "",
+    title: "",
   };
 
   function getElements() {
@@ -26,9 +32,12 @@
       dialog: root.querySelector(".live-preview-dialog"),
       backdrop: root.querySelector(".live-preview-backdrop"),
       title: root.querySelector("#live-preview-title"),
-      stage: root.querySelector(".live-preview-stage"),
+      stage: root.querySelector("#live-preview-stage"),
+      shot: root.querySelector("#live-preview-shot"),
+      previewImg: root.querySelector("#live-preview-preview"),
       iframe: root.querySelector("#live-preview-frame"),
       external: root.querySelector("#live-preview-external"),
+      embedToggle: root.querySelector("#live-preview-embed"),
       loading: root.querySelector("#live-preview-loading"),
       status: root.querySelector("#live-preview-status"),
       close: root.querySelector("#live-preview-close"),
@@ -39,8 +48,11 @@
       !elements.backdrop ||
       !elements.title ||
       !elements.stage ||
+      !elements.shot ||
+      !elements.previewImg ||
       !elements.iframe ||
       !elements.external ||
+      !elements.embedToggle ||
       !elements.loading ||
       !elements.status ||
       !elements.close
@@ -67,20 +79,101 @@
     }
   }
 
-  function markLoaded() {
-    if (!state.isOpen || state.loaded) return;
+  function syncEmbedUi() {
     const els = getElements();
     if (!els) return;
 
-    state.loaded = true;
+    const showEmbed = state.embedStarted && state.embedVisible;
+
+    els.stage.classList.toggle("is-embed", showEmbed);
+    els.stage.classList.toggle("is-loading", showEmbed && state.embedLoading);
+    els.stage.classList.toggle("is-loaded", state.embedLoaded);
+
+    let label = "Load embedded preview";
+    if (state.embedStarted) {
+      label = state.embedVisible
+        ? "Show screenshot"
+        : "Show embedded preview";
+    }
+
+    els.embedToggle.textContent = label;
+    els.embedToggle.setAttribute("aria-pressed", String(showEmbed));
+  }
+
+  function showPreviewFallback() {
+    const els = getElements();
+    if (!els) return;
+
+    els.previewImg.onload = null;
+    els.previewImg.onerror = null;
+    els.previewImg.removeAttribute("src");
+    els.previewImg.alt = "";
+    els.shot.classList.add("is-fallback");
+  }
+
+  function setPreviewImage(url, title) {
+    const els = getElements();
+    if (!els) return;
+
+    els.previewImg.onload = null;
+    els.previewImg.onerror = null;
+    els.shot.classList.remove("is-fallback");
+
+    const cleanUrl = url === null || url === undefined ? "" : String(url).trim();
+
+    if (!cleanUrl) {
+      els.previewImg.removeAttribute("src");
+      els.previewImg.alt = "";
+      els.shot.classList.add("is-fallback");
+      return;
+    }
+
+    els.previewImg.alt = title + " preview";
+    els.previewImg.onload = function () {
+      if (!state.isOpen) return;
+      if (els.previewImg.naturalWidth > 0) {
+        els.shot.classList.remove("is-fallback");
+      } else {
+        showPreviewFallback();
+      }
+    };
+    els.previewImg.onerror = function () {
+      showPreviewFallback();
+    };
+    els.previewImg.setAttribute("src", cleanUrl);
+
+    if (
+      els.previewImg.complete &&
+      els.previewImg.naturalWidth === 0 &&
+      els.previewImg.getAttribute("src")
+    ) {
+      window.setTimeout(function () {
+        if (
+          state.isOpen &&
+          els.previewImg.complete &&
+          els.previewImg.naturalWidth === 0
+        ) {
+          showPreviewFallback();
+        }
+      }, 0);
+    }
+  }
+
+  function markLoaded() {
+    if (!state.isOpen || !state.embedLoading) return;
+    const els = getElements();
+    if (!els) return;
+
+    state.embedLoading = false;
+    state.embedLoaded = true;
     clearSlowTimer();
     els.loading.classList.remove("is-slow");
-    els.stage.classList.add("is-loaded");
     els.status.textContent = "Preview ready";
+    syncEmbedUi();
   }
 
   function markSlow() {
-    if (!state.isOpen || state.loaded) return;
+    if (!state.isOpen || !state.embedLoading) return;
     const els = getElements();
     if (!els) return;
 
@@ -89,20 +182,71 @@
       "Still loading\u2026 This site may block embedded previews. Use \u201cOpen in new tab\u201d to view it.";
   }
 
-  function open(url, title, trigger) {
+  function startEmbed() {
+    if (!state.isOpen || !state.liveUrl) return;
+    const els = getElements();
+    if (!els) return;
+
+    state.embedStarted = true;
+    state.embedVisible = true;
+    state.embedLoading = true;
+    state.embedLoaded = false;
+
+    els.loading.classList.remove("is-slow");
+    els.status.textContent = "Loading embedded preview\u2026";
+    clearSlowTimer();
+    state.slowTimer = window.setTimeout(markSlow, SLOW_LOAD_MS);
+
+    els.iframe.setAttribute("loading", "lazy");
+    els.iframe.setAttribute("sandbox", IFRAME_SANDBOX);
+    els.iframe.setAttribute("src", state.liveUrl);
+    syncEmbedUi();
+  }
+
+  function toggleEmbed() {
+    if (!state.isOpen) return;
+    const els = getElements();
+    if (!els) return;
+
+    if (!state.embedStarted) {
+      startEmbed();
+      return;
+    }
+
+    state.embedVisible = !state.embedVisible;
+
+    if (state.embedVisible && state.embedLoading) {
+      clearSlowTimer();
+      state.slowTimer = window.setTimeout(markSlow, SLOW_LOAD_MS);
+    } else {
+      clearSlowTimer();
+    }
+
+    syncEmbedUi();
+  }
+
+  function open(url, title, trigger, previewImage) {
     const els = getElements();
     if (!els || !isHttpUrl(url)) return false;
 
     const cleanUrl = String(url).trim();
-    const cleanTitle = String(title || "Project preview").trim() || "Project preview";
+    const cleanTitle =
+      String(title || "Project preview").trim() || "Project preview";
 
     if (state.isOpen) {
       close(false);
     }
 
     state.isOpen = true;
-    state.loaded = false;
+    state.embedStarted = false;
+    state.embedVisible = false;
+    state.embedLoading = false;
+    state.embedLoaded = false;
     state.lastFocus = trigger || document.activeElement;
+    state.liveUrl = cleanUrl;
+    state.title = cleanTitle;
+
+    clearSlowTimer();
 
     els.title.textContent = cleanTitle;
     els.iframe.title = cleanTitle + " live preview";
@@ -113,21 +257,18 @@
     );
     els.status.textContent = "Loading preview\u2026";
     els.loading.classList.remove("is-slow");
-    els.stage.classList.remove("is-loaded");
+    els.iframe.removeAttribute("src");
+    els.stage.classList.remove("is-embed", "is-loading", "is-loaded");
+
+    setPreviewImage(previewImage, cleanTitle);
+    syncEmbedUi();
 
     els.root.hidden = false;
-    els.iframe.setAttribute("loading", "lazy");
-    els.iframe.setAttribute("sandbox", IFRAME_SANDBOX);
-    els.iframe.setAttribute("src", cleanUrl);
-
     document.body.classList.add("live-preview-open");
 
     window.requestAnimationFrame(function () {
       if (state.isOpen) els.root.classList.add("is-open");
     });
-
-    clearSlowTimer();
-    state.slowTimer = window.setTimeout(markSlow, SLOW_LOAD_MS);
 
     window.setTimeout(function () {
       if (state.isOpen) els.close.focus();
@@ -144,15 +285,25 @@
     const lastFocus = state.lastFocus;
 
     state.isOpen = false;
-    state.loaded = false;
+    state.embedStarted = false;
+    state.embedVisible = false;
+    state.embedLoading = false;
+    state.embedLoaded = false;
+    state.liveUrl = "";
+    state.title = "";
     state.lastFocus = null;
     clearSlowTimer();
 
     els.root.classList.remove("is-open");
     els.root.hidden = true;
-    els.stage.classList.remove("is-loaded");
+    els.stage.classList.remove("is-embed", "is-loading", "is-loaded");
     els.loading.classList.remove("is-slow");
     els.iframe.removeAttribute("src");
+    els.previewImg.onload = null;
+    els.previewImg.onerror = null;
+    els.previewImg.removeAttribute("src");
+    els.previewImg.alt = "";
+    els.shot.classList.remove("is-fallback");
     document.body.classList.remove("live-preview-open");
 
     if (
@@ -191,7 +342,17 @@
       trigger.getAttribute("data-demo-url") || trigger.getAttribute("href");
     if (!url) return;
 
-    const opened = open(url, trigger.getAttribute("data-demo-title"), trigger);
+    const previewImage =
+      trigger.getAttribute("data-preview-image") ||
+      trigger.getAttribute("data-demo-image") ||
+      "";
+
+    const opened = open(
+      url,
+      trigger.getAttribute("data-demo-title"),
+      trigger,
+      previewImage,
+    );
     if (opened) {
       event.preventDefault();
     }
@@ -211,24 +372,46 @@
     const els = getElements();
     if (!els) return;
 
-    const focusable = [els.close, els.external];
+    const focusable = Array.prototype.slice
+      .call(
+        els.dialog.querySelectorAll(
+          'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+        ),
+      )
+      .filter(function (el) {
+        return (
+          el.getClientRects().length > 0 &&
+          window.getComputedStyle(el).visibility !== "hidden"
+        );
+      });
+
+    if (!focusable.length) return;
+
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
 
     if (event.shiftKey) {
-      if (document.activeElement === first || document.activeElement === els.dialog) {
+      if (active === first || active === els.dialog || !els.dialog.contains(active)) {
         event.preventDefault();
         last.focus();
       }
-    } else if (document.activeElement === last) {
+    } else if (
+      active === last ||
+      active === els.dialog ||
+      !els.dialog.contains(active)
+    ) {
       event.preventDefault();
       first.focus();
     }
   }
 
   function init() {
+    if (initialized) return;
     const els = getElements();
     if (!els) return;
+
+    initialized = true;
 
     document.addEventListener("click", handleTriggerClick);
     document.addEventListener("keydown", handleKeydown);
@@ -240,6 +423,8 @@
     els.backdrop.addEventListener("click", function () {
       close();
     });
+
+    els.embedToggle.addEventListener("click", toggleEmbed);
 
     els.iframe.addEventListener("load", function () {
       if (!state.isOpen) return;

@@ -32,13 +32,13 @@ $(function () {
   const GITHUB_PER_PAGE = 100;
   const GITHUB_TIMEOUT = 8000;
   const GITHUB_MAX_PAGES = 5;
-  const GITHUB_CACHE_KEY = "github_repos_cache_v2";
+  const GITHUB_CACHE_KEY = "github_repos_cache_v3";
   const GITHUB_CACHE_TTL = 10 * 60 * 1000;
   const GITHUB_FALLBACK_URL = "assets/data/repos.json";
   const THEME_KEY = "theme";
   const CERT_AUTOPLAY_MS = 5500;
   const CARD_STAGGER_MS = 60;
-  const DEMO_IMG_BASE = "assets/img/demo/";
+  const PREVIEW_IMG_BASE = "assets/img/previews/";
 
   /* ------------------------------------------------------------------ */
   /* EDUCATION DATA                                                      */
@@ -318,8 +318,6 @@ $(function () {
   function getProjectLiveUrl(repo) {
     if (!repo || !repo.name) return null;
 
-    const ov = getProjectOverride(repo.name);
-
     if (
       Object.prototype.hasOwnProperty.call(PROJECT_URL_OVERRIDES, repo.name)
     ) {
@@ -327,11 +325,6 @@ $(function () {
         PROJECT_URL_OVERRIDES[repo.name],
       );
       if (overrideUrl) return overrideUrl;
-    }
-
-    if (ov && ov.live) {
-      const liveOverride = normalizeProjectUrl(ov.live);
-      if (liveOverride) return liveOverride;
     }
 
     const homepageUrl = normalizeProjectUrl(repo.homepage);
@@ -349,13 +342,23 @@ $(function () {
     return repo.html_url;
   }
 
-  function getProjectDemoImage(repo) {
+  function getProjectPreviewImage(repo) {
+    if (!repo || !repo.name) return null;
+
     const ov = getProjectOverride(repo.name);
     if (ov && ov.demoImage === false) return null;
-    if (ov && ov.demoImage && String(ov.demoImage).trim()) {
-      return String(ov.demoImage).trim();
+
+    const candidates = [repo.preview, repo.screenshot];
+    if (ov && ov.demoImage) candidates.push(ov.demoImage);
+
+    for (let i = 0; i < candidates.length; i++) {
+      const value = candidates[i];
+      if (value !== null && value !== undefined && String(value).trim()) {
+        return String(value).trim();
+      }
     }
-    return null;
+
+    return `${PREVIEW_IMG_BASE}${repo.name}.png`;
   }
 
   function getSystemTheme() {
@@ -467,6 +470,8 @@ $(function () {
       forks_count: repo.forks_count,
       homepage: repo.homepage,
       has_pages: repo.has_pages === true,
+      preview: repo.preview,
+      screenshot: repo.screenshot,
       html_url: repo.html_url,
       visibility: repo.visibility,
       private: repo.private,
@@ -780,8 +785,9 @@ $(function () {
         const stars = Number(repo.stargazers_count) || 0;
         const forks = Number(repo.forks_count) || 0;
         const liveUrl = getProjectLiveUrl(repo);
-        const demoImage = getProjectDemoImage(repo);
+        const previewImage = getProjectPreviewImage(repo);
         const safeLive = liveUrl ? escapeHtml(liveUrl) : null;
+        const safePreview = previewImage ? escapeHtml(previewImage) : "";
         const safeGithub = escapeHtml(getProjectGithubUrl(repo));
         const delay = index * CARD_STAGGER_MS;
 
@@ -795,13 +801,19 @@ $(function () {
           meta.push(`<span>Forks&nbsp;${forks}</span>`);
         }
 
-        const demoHtml = demoImage
-          ? `<div class="project-demo-img">
+        const previewHtml = previewImage
+          ? `<div class="project-preview">
                         <img
-                            src="${escapeHtml(demoImage)}"
+                            class="project-preview-img"
+                            src="${safePreview}"
                             alt="${name} preview"
                             loading="lazy"
+                            decoding="async"
                         />
+                        <div class="project-preview-fallback" aria-hidden="true">
+                            <span class="project-preview-fallback-title">${name}</span>
+                            <span class="project-preview-fallback-meta">${language}</span>
+                        </div>
                     </div>`
           : "";
 
@@ -812,6 +824,7 @@ $(function () {
                         data-live-preview
                         data-demo-url="${safeLive}"
                         data-demo-title="${name}"
+                        data-preview-image="${safePreview}"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-haspopup="dialog"
@@ -836,7 +849,7 @@ $(function () {
 
         return `
                     <article class="project-card reveal" data-delay="${delay}">
-                        ${demoHtml}
+                        ${previewHtml}
                         <div class="project-content">
                             <span class="project-number">${number}</span>
                             <h3>${name}</h3>
@@ -857,13 +870,40 @@ $(function () {
     $projectsGrid.html(html);
     $projectsGrid.attr("aria-busy", "false");
 
-    $projectsGrid.find(".project-demo-img img").on("error", function () {
-      $(this).parent().hide();
-    });
+    setupProjectPreviewFallbacks();
 
     window.requestAnimationFrame(function () {
       setupRevealObserver();
       setupProjectHover();
+    });
+  }
+
+  function setupProjectPreviewFallbacks() {
+    $projectsGrid.find(".project-preview").each(function () {
+      const $wrap = $(this);
+      const $img = $wrap.find(".project-preview-img");
+      if (!$img.length) {
+        $wrap.addClass("is-fallback");
+        return;
+      }
+
+      function showFallback() {
+        $wrap.addClass("is-fallback");
+        $img.off("load.preview error.preview").removeAttr("src");
+      }
+
+      $img
+        .off("load.preview error.preview")
+        .on("error.preview", showFallback)
+        .on("load.preview", function () {
+          if (this.naturalWidth > 0) $wrap.removeClass("is-fallback");
+          else showFallback();
+        });
+
+      const img = $img.get(0);
+      if (img && img.complete && img.naturalWidth === 0) {
+        showFallback();
+      }
     });
   }
 
