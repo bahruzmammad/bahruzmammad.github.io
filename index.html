@@ -52,7 +52,7 @@
     <link
       rel="icon"
       type="image/png"
-      href="assets/img/myimage.jpg"
+      href="./assets/img/myimage.jpg"
       sizes="32x32"
     />
 
@@ -673,7 +673,76 @@
         </nav>
       </div>
     </footer>
+
+    <!-- LIVE PREVIEW: opened by [data-live-preview] project controls -->
+    <div class="live-preview" id="live-preview" hidden>
+      <div class="live-preview-backdrop" data-live-preview-close></div>
+      <div
+        class="live-preview-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="live-preview-title"
+        aria-describedby="live-preview-notice"
+        tabindex="-1"
+      >
+        <header class="live-preview-header">
+          <div class="live-preview-heading">
+            <span class="live-preview-eyebrow">Live Preview</span>
+            <h2 class="live-preview-title" id="live-preview-title">
+              Project preview
+            </h2>
+          </div>
+          <div class="live-preview-actions">
+            <a
+              class="live-preview-external"
+              id="live-preview-external"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in new tab &#8599;
+            </a>
+            <button
+              type="button"
+              class="live-preview-close"
+              id="live-preview-close"
+              aria-label="Close live preview"
+              title="Close preview (Esc)"
+            >
+              &#10005;
+            </button>
+          </div>
+        </header>
+        <p class="live-preview-notice" id="live-preview-notice" role="note">
+          Some sites block embedded previews. If the preview stays blank or
+          loads slowly, use <strong>Open in new tab</strong>.
+        </p>
+        <div class="live-preview-stage">
+          <div
+            class="live-preview-loading"
+            id="live-preview-loading"
+            role="status"
+            aria-live="polite"
+          >
+            <span class="live-preview-spinner" aria-hidden="true"></span>
+            <span class="live-preview-status" id="live-preview-status">
+              Loading preview&#8230;
+            </span>
+          </div>
+          <iframe
+            class="live-preview-frame"
+            id="live-preview-frame"
+            title="Live project preview"
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/live-preview.js"></script>
     <script src="assets/js/script.js"></script>
   </body>
 </html>

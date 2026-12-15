@@ -809,9 +809,14 @@ $(function () {
           ? `<a
                         class="project-link project-link-live"
                         href="${safeLive}"
+                        data-live-preview
+                        data-demo-url="${safeLive}"
+                        data-demo-title="${name}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="View live demo of ${name} (opens in new tab)"
+                        aria-haspopup="dialog"
+                        aria-controls="live-preview"
+                        aria-label="Preview live demo of ${name}"
                     >
                         Live Demo &rarr;
                     </a>`
