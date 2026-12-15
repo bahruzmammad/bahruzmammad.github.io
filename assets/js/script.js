@@ -32,7 +32,7 @@ $(function () {
   const GITHUB_PER_PAGE = 100;
   const GITHUB_TIMEOUT = 8000;
   const GITHUB_MAX_PAGES = 5;
-  const GITHUB_CACHE_KEY = "github_repos_cache_v1";
+  const GITHUB_CACHE_KEY = "github_repos_cache_v2";
   const GITHUB_CACHE_TTL = 10 * 60 * 1000;
   const GITHUB_FALLBACK_URL = "assets/data/repos.json";
   const THEME_KEY = "theme";
@@ -306,16 +306,39 @@ $(function () {
     return formatRepositoryName(repo.name);
   }
 
+  function normalizeProjectUrl(value) {
+    if (value === null || value === undefined) return null;
+    const raw = String(value).trim();
+    if (!raw) return null;
+    if (raw.startsWith("//")) return `https:${raw}`;
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return raw;
+    return `https://${raw}`;
+  }
+
   function getProjectLiveUrl(repo) {
+    if (!repo || !repo.name) return null;
+
     const ov = getProjectOverride(repo.name);
-    if (ov && ov.live) return ov.live;
+
     if (
       Object.prototype.hasOwnProperty.call(PROJECT_URL_OVERRIDES, repo.name)
     ) {
-      return PROJECT_URL_OVERRIDES[repo.name];
+      const overrideUrl = normalizeProjectUrl(
+        PROJECT_URL_OVERRIDES[repo.name],
+      );
+      if (overrideUrl) return overrideUrl;
     }
-    if (repo.homepage && String(repo.homepage).trim()) {
-      return String(repo.homepage).trim();
+
+    if (ov && ov.live) {
+      const liveOverride = normalizeProjectUrl(ov.live);
+      if (liveOverride) return liveOverride;
+    }
+
+    const homepageUrl = normalizeProjectUrl(repo.homepage);
+    if (homepageUrl) return homepageUrl;
+
+    if (repo.has_pages === true) {
+      return `https://${GITHUB_USERNAME}.github.io/${repo.name}/`;
     }
     return null;
   }
@@ -443,6 +466,7 @@ $(function () {
       stargazers_count: repo.stargazers_count,
       forks_count: repo.forks_count,
       homepage: repo.homepage,
+      has_pages: repo.has_pages === true,
       html_url: repo.html_url,
       visibility: repo.visibility,
       private: repo.private,
