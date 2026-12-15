@@ -1,5 +1,18 @@
 [
   {
+    "name": "pokemon-wiki",
+    "description": "ArchWiki-style Pokémon Wiki and Pokédex — React 19 + Vite 8, prerendered SEO, Vercel Analytics & Speed Insights",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "homepage": "https://pokemon-wiki-rho.vercel.app",
+    "has_pages": false,
+    "preview": "assets/img/previews/pokemon-wiki.png",
+    "html_url": "https://github.com/bahruzmammad/pokemon-wiki",
+    "visibility": "public",
+    "private": false
+  },
+  {
     "name": "TodoApp-Kotlin",
     "description": null,
     "language": "Kotlin",
@@ -7,10 +20,10 @@
     "forks_count": 0,
     "homepage": "",
     "has_pages": true,
+    "preview": "assets/img/previews/TodoApp-Kotlin.png",
     "html_url": "https://github.com/bahruzmammad/TodoApp-Kotlin",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/TodoApp-Kotlin.png"
+    "private": false
   },
   {
     "name": "Yoga-Page",
@@ -20,10 +33,10 @@
     "forks_count": 0,
     "homepage": "https://yoga-landing-page-with-html-css-js.netlify.app/",
     "has_pages": false,
+    "preview": "assets/img/previews/Yoga-Page.png",
     "html_url": "https://github.com/bahruzmammad/Yoga-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Yoga-Page.png"
+    "private": false
   },
   {
     "name": "Weather-Page",
@@ -33,10 +46,10 @@
     "forks_count": 0,
     "homepage": "https://weatherhtmlcssjs.netlify.app/",
     "has_pages": false,
+    "preview": "assets/img/previews/Weather-Page.png",
     "html_url": "https://github.com/bahruzmammad/Weather-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Weather-Page.png"
+    "private": false
   },
   {
     "name": "Unique-Car-Rental-Page",
@@ -46,10 +59,10 @@
     "forks_count": 0,
     "homepage": "https://unique-ah5.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Unique-Car-Rental-Page.png",
     "html_url": "https://github.com/bahruzmammad/Unique-Car-Rental-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Unique-Car-Rental-Page.png"
+    "private": false
   },
   {
     "name": "Travel-Toor-Page",
@@ -59,10 +72,10 @@
     "forks_count": 0,
     "homepage": null,
     "has_pages": false,
+    "preview": "assets/img/previews/Travel-Toor-Page.png",
     "html_url": "https://github.com/bahruzmammad/Travel-Toor-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Travel-Toor-Page.png"
+    "private": false
   },
   {
     "name": "Steed-Moto-Page",
@@ -72,10 +85,10 @@
     "forks_count": 0,
     "homepage": "https://steed-moto.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Steed-Moto-Page.png",
     "html_url": "https://github.com/bahruzmammad/Steed-Moto-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Steed-Moto-Page.png"
+    "private": false
   },
   {
     "name": "Skywings-Travel-Page",
@@ -85,10 +98,10 @@
     "forks_count": 0,
     "homepage": "https://skywings-travel-website-html-css-js.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Skywings-Travel-Page.png",
     "html_url": "https://github.com/bahruzmammad/Skywings-Travel-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Skywings-Travel-Page.png"
+    "private": false
   },
   {
     "name": "Rental-Page",
@@ -98,10 +111,10 @@
     "forks_count": 0,
     "homepage": null,
     "has_pages": false,
+    "preview": "assets/img/previews/Rental-Page.png",
     "html_url": "https://github.com/bahruzmammad/Rental-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Rental-Page.png"
+    "private": false
   },
   {
     "name": "Royal-Hotels-Page",
@@ -111,10 +124,10 @@
     "forks_count": 0,
     "homepage": "https://royal-hotels.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Royal-Hotels-Page.png",
     "html_url": "https://github.com/bahruzmammad/Royal-Hotels-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Royal-Hotels-Page.png"
+    "private": false
   },
   {
     "name": "Photography-Page",
@@ -124,10 +137,10 @@
     "forks_count": 0,
     "homepage": "https://photography-html-css-js.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Photography-Page.png",
     "html_url": "https://github.com/bahruzmammad/Photography-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Photography-Page.png"
+    "private": false
   },
   {
     "name": "Pet-Place-Page",
@@ -137,10 +150,10 @@
     "forks_count": 0,
     "homepage": "https://pet-place-html-css-js.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Pet-Place-Page.png",
     "html_url": "https://github.com/bahruzmammad/Pet-Place-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Pet-Place-Page.png"
+    "private": false
   },
   {
     "name": "MyNotes-App",
@@ -150,10 +163,10 @@
     "forks_count": 0,
     "homepage": "https://mynotes-react.pages.dev",
     "has_pages": false,
+    "preview": "assets/img/previews/MyNotes-App.png",
     "html_url": "https://github.com/bahruzmammad/MyNotes-App",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/MyNotes-App.png"
+    "private": false
   },
   {
     "name": "Pastry-World-Page",
@@ -163,10 +176,10 @@
     "forks_count": 0,
     "homepage": "https://pastry-world.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Pastry-World-Page.png",
     "html_url": "https://github.com/bahruzmammad/Pastry-World-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Pastry-World-Page.png"
+    "private": false
   },
   {
     "name": "Mole-Game-Page",
@@ -176,10 +189,10 @@
     "forks_count": 0,
     "homepage": "https://molegamehtmlcssjs.netlify.app/",
     "has_pages": false,
+    "preview": "assets/img/previews/Mole-Game-Page.png",
     "html_url": "https://github.com/bahruzmammad/Mole-Game-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Mole-Game-Page.png"
+    "private": false
   },
   {
     "name": "Mary-Hardy-Portfolio-Page",
@@ -189,10 +202,10 @@
     "forks_count": 0,
     "homepage": "https://mary-hardy-portfolio-html-css-js.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Mary-Hardy-Portfolio-Page.png",
     "html_url": "https://github.com/bahruzmammad/Mary-Hardy-Portfolio-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Mary-Hardy-Portfolio-Page.png"
+    "private": false
   },
   {
     "name": "Marvel-Page",
@@ -202,10 +215,10 @@
     "forks_count": 0,
     "homepage": "https://marvel-3do.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Marvel-Page.png",
     "html_url": "https://github.com/bahruzmammad/Marvel-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Marvel-Page.png"
+    "private": false
   },
   {
     "name": "IceWorld-Page",
@@ -213,12 +226,12 @@
     "language": "CSS",
     "stargazers_count": 0,
     "forks_count": 0,
-    "homepage": "https://iceworld-1by.pages.dev/",
+    "homepage": "http://iceworld-1by.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/IceWorld-Page.png",
     "html_url": "https://github.com/bahruzmammad/IceWorld-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/IceWorld-Page.png"
+    "private": false
   },
   {
     "name": "Hosale-Real-Estate-Page",
@@ -228,10 +241,10 @@
     "forks_count": 0,
     "homepage": "https://hosale-real-estate.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Hosale-Real-Estate-Page.png",
     "html_url": "https://github.com/bahruzmammad/Hosale-Real-Estate-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Hosale-Real-Estate-Page.png"
+    "private": false
   },
   {
     "name": "GScon-Gaming-Controller-Page",
@@ -241,10 +254,10 @@
     "forks_count": 0,
     "homepage": "https://gscon-gaming-controller-html-css-js.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/GScon-Gaming-Controller-Page.png",
     "html_url": "https://github.com/bahruzmammad/GScon-Gaming-Controller-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/GScon-Gaming-Controller-Page.png"
+    "private": false
   },
   {
     "name": "Fitnesxia-Page",
@@ -254,10 +267,10 @@
     "forks_count": 0,
     "homepage": "https://fitnesxia.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Fitnesxia-Page.png",
     "html_url": "https://github.com/bahruzmammad/Fitnesxia-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Fitnesxia-Page.png"
+    "private": false
   },
   {
     "name": "FitClub-Page",
@@ -267,10 +280,10 @@
     "forks_count": 0,
     "homepage": "https://fitclub-4jv.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/FitClub-Page.png",
     "html_url": "https://github.com/bahruzmammad/FitClub-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/FitClub-Page.png"
+    "private": false
   },
   {
     "name": "Falcon-Page",
@@ -280,10 +293,10 @@
     "forks_count": 0,
     "homepage": "https://falcon-html-css-js.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Falcon-Page.png",
     "html_url": "https://github.com/bahruzmammad/Falcon-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Falcon-Page.png"
+    "private": false
   },
   {
     "name": "Eightyeight-Page",
@@ -293,10 +306,10 @@
     "forks_count": 0,
     "homepage": "https://eightyeight-bj0.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Eightyeight-Page.png",
     "html_url": "https://github.com/bahruzmammad/Eightyeight-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Eightyeight-Page.png"
+    "private": false
   },
   {
     "name": "Car-Rental-Page",
@@ -306,10 +319,10 @@
     "forks_count": 0,
     "homepage": null,
     "has_pages": false,
+    "preview": "assets/img/previews/Car-Rental-Page.png",
     "html_url": "https://github.com/bahruzmammad/Car-Rental-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Car-Rental-Page.png"
+    "private": false
   },
   {
     "name": "Cafe-Page",
@@ -317,12 +330,12 @@
     "language": "JavaScript",
     "stargazers_count": 0,
     "forks_count": 0,
-    "homepage": "https://cafehtmlcssjs.netlify.app",
+    "homepage": "cafehtmlcssjs.netlify.app",
     "has_pages": false,
+    "preview": "assets/img/previews/Cafe-Page.png",
     "html_url": "https://github.com/bahruzmammad/Cafe-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Cafe-Page.png"
+    "private": false
   },
   {
     "name": "bahruzmammad.github.io",
@@ -332,10 +345,10 @@
     "forks_count": 0,
     "homepage": "https://bahruzmammad.github.io/",
     "has_pages": true,
+    "preview": "assets/img/previews/bahruzmammad.github.io.png",
     "html_url": "https://github.com/bahruzmammad/bahruzmammad.github.io",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/bahruzmammad.github.io.png"
+    "private": false
   },
   {
     "name": "amazon-clone",
@@ -345,10 +358,10 @@
     "forks_count": 0,
     "homepage": null,
     "has_pages": false,
+    "preview": "assets/img/previews/amazon-clone.png",
     "html_url": "https://github.com/bahruzmammad/amazon-clone",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/amazon-clone.png"
+    "private": false
   },
   {
     "name": "alplogo",
@@ -358,10 +371,10 @@
     "forks_count": 0,
     "homepage": null,
     "has_pages": false,
+    "preview": "assets/img/previews/alplogo.png",
     "html_url": "https://github.com/bahruzmammad/alplogo",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/alplogo.png"
+    "private": false
   },
   {
     "name": "AgencyBD-Page",
@@ -369,12 +382,12 @@
     "language": "HTML",
     "stargazers_count": 0,
     "forks_count": 0,
-    "homepage": "https://agencybd.pages.dev",
+    "homepage": "agencybd.pages.dev",
     "has_pages": false,
+    "preview": "assets/img/previews/AgencyBD-Page.png",
     "html_url": "https://github.com/bahruzmammad/AgencyBD-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/AgencyBD-Page.png"
+    "private": false
   },
   {
     "name": "Advanto-Page",
@@ -384,10 +397,10 @@
     "forks_count": 0,
     "homepage": "https://advanto.pages.dev/",
     "has_pages": false,
+    "preview": "assets/img/previews/Advanto-Page.png",
     "html_url": "https://github.com/bahruzmammad/Advanto-Page",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/Advanto-Page.png"
+    "private": false
   },
   {
     "name": "extensions",
@@ -397,9 +410,9 @@
     "forks_count": 0,
     "homepage": null,
     "has_pages": false,
+    "preview": "assets/img/previews/extensions.png",
     "html_url": "https://github.com/bahruzmammad/extensions",
     "visibility": "public",
-    "private": false,
-    "preview": "assets/img/previews/extensions.png"
+    "private": false
   }
 ]
