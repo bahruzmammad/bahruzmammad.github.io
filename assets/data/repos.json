@@ -2,7 +2,7 @@
   {
     "name": "koinon",
     "description": "Community book tracker",
-    "language": null,
+    "language": "TypeScript",
     "stargazers_count": 0,
     "forks_count": 0,
     "homepage": "https://koinon.app",
